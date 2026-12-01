@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แนะนำการใช้งานโปรแกรม TOD</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --side:#1f4e5f; --side-dark:#173b49; --accent:#f2a950; --head:#0f7f86; --bg:#f3f7f7;
+  --card:#fff; --text:#26343b; --muted:#6a7f88; --link:#0b6f8a; --line:#dfe9eb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Sarabun',sans-serif;background:var(--bg);color:var(--text);display:flex;min-height:100vh}
+
+/* เมนูซ้าย */
+.sidebar{width:240px;background:var(--side);color:#fff;flex-shrink:0;position:sticky;top:0;height:100vh}
+.logo{height:58px;display:flex;align-items:center;padding:0 22px;background:var(--side-dark);font-size:30px;font-weight:700;letter-spacing:1px}
+.logo small{font-size:12px;font-weight:400;margin-left:10px;opacity:.7;letter-spacing:0}
+.menu a{display:flex;align-items:center;gap:12px;padding:14px 22px;color:#fff;text-decoration:none;font-size:15px;background:rgba(255,255,255,.12);border-left:4px solid var(--accent)}
+
+/* ส่วนหลัก */
+.main{flex:1;min-width:0}
+.topbar{height:58px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 24px;gap:10px;position:sticky;top:0;z-index:5}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(242,169,80,.25)}
+.topbar h1{font-size:20px;font-weight:600}
+.content{padding:20px;display:grid;gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:26px 30px;box-shadow:0 2px 10px rgba(31,78,95,.06)}
+.card > h2{font-size:26px;font-weight:600;margin-bottom:14px}
+
+/* เอกสาร */
+.doc-group{margin-top:16px}
+.doc-group h3{color:var(--head);font-size:19px;font-weight:600}
+.doc-group ul{margin:6px 0 0 6px;padding-left:20px}
+.doc-group li{margin:4px 0;font-size:15px}
+.doc-group a{color:var(--link)}
+
+/* วิดีโอ แยกหมวด + จัดกลาง */
+.video-cat{padding:26px 0;border-top:1px solid var(--line);text-align:center}
+.video-cat:first-of-type{border-top:0}
+.video-cat h3{color:var(--head);font-size:20px;font-weight:600;margin-bottom:14px}
+.video-frame{width:min(720px,100%);aspect-ratio:16/9;margin:0 auto;border:2px solid var(--side-dark);border-radius:10px;box-shadow:0 6px 18px rgba(31,78,95,.2);background:linear-gradient(135deg,#2a8f98,#1f4e5f);position:relative;overflow:hidden;}
+.video-frame video,.video-frame iframe{width:100%;height:100%;border:0;display:block;background:#000}
+.video-frame .label{position:absolute;inset:auto 0 18px 0;color:#fff;font-size:18px}
+.play{position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.play::after{content:"";border-left:20px solid var(--head);border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+.video-frame:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+@media(max-width:760px){
+  .sidebar{display:none}.topbar{padding:0 16px}
+  .card{padding:18px}
+}
+</style>
+</head>
+<body>
+
+<!-- เมนูซ้าย: มีแค่ 1 หัวข้อ -->
+<aside class="sidebar">
+  <div class="logo">TOD <small>v1.0.0</small></div>
+  <nav class="menu">
+    <a href="#"><span>แนะนำการใช้งานโปรแกรม</span></a>
+  </nav>
+</aside>
+
+<div class="main">
+  <!-- เมนูบน: ไม่มีส่วนด้านขวา -->
+  <header class="topbar">
+    <span class="dot"></span>
+    <h1>แนะนำการใช้งานโปรแกรม</h1>
+  </header>
+
+  <div class="content">
+
+    <!-- เอกสารแนะนำ -->
+    <section class="card">
+      <h2>เอกสารแนะนำการใช้งานโปรแกรม TOD</h2>
+
+      <div class="doc-group">
+        <h3>เที่ยววิ่งรายวัน</h3>
+        <ul><li><a href="docs/daily-trip.pdf" target="_blank">PDF เอกสารคู่มือแนะนำการใช้งาน เที่ยววิ่งรายวัน (คลิกเพื่อเปิดดู)</a></li></ul>
+      </div>
+      <div class="doc-group">
+        <h3>สถานะรถตามช่วงเวลา</h3>
+        <ul><li><a href="docs/vehicle-status.pdf" target="_blank">PDF เอกสารคู่มือแนะนำการใช้งาน สถานะรถตามช่วงเวลา (คลิกเพื่อเปิดดู)</a></li></ul>
+      </div>
+      <div class="doc-group">
+        <h3>การเข้าใกล้เป้าหมาย</h3>
+        <ul><li><a href="docs/near-target.pdf" target="_blank">PDF เอกสารคู่มือแนะนำการใช้งาน การเข้าใกล้เป้าหมาย (คลิกเพื่อเปิดดู)</a></li></ul>
+      </div>
+      <div class="doc-group">
+        <h3>จอดรถดับเครื่อง</h3>
+        <ul><li><a href="docs/parking-engine-off.pdf" target="_blank">PDF เอกสารคู่มือแนะนำการใช้งาน จอดรถดับเครื่อง (คลิกเพื่อเปิดดู)</a></li></ul>
+      </div>
+      <div class="doc-group">
+        <h3>จอดรถติดเครื่อง</h3>
+        <ul><li><a href="docs/parking-engine-on.pdf" target="_blank">PDF เอกสารคู่มือแนะนำการใช้งาน จอดรถติดเครื่อง (คลิกเพื่อเปิดดู)</a></li></ul>
+      </div>
+    </section>
+
+    <!-- วิดีโอ: แยกหมวด ใส่ลิงก์วิดีโอที่ data-video -->
+    <section class="card">
+      <h2>วิดีโอแนะนำการใช้งานโปรแกรม TOD</h2>
+
+      <div class="video-cat">
+        <h3>เที่ยววิ่งรายวัน</h3>
+        <div class="video-frame"><video controls playsinline preload="metadata" poster="videos/posters/daily-trip.jpg" src="videos/daily-trip.mp4"></video></div>
+      </div>
+
+      <div class="video-cat">
+        <h3>สถานะรถตามช่วงเวลา</h3>
+        <div class="video-frame"><video controls playsinline preload="metadata" poster="videos/posters/vehicle-status.jpg" src="videos/vehicle-status.mp4"></video></div>
+      </div>
+
+      <div class="video-cat">
+        <h3>การเข้าใกล้เป้าหมาย</h3>
+        <div class="video-frame"><video controls playsinline preload="metadata" poster="videos/posters/near-target.jpg" src="videos/near-target.mp4"></video></div>
+      </div>
+
+      <div class="video-cat">
+        <h3>จอดรถดับเครื่อง</h3>
+        <div class="video-frame"><video controls playsinline preload="metadata" poster="videos/posters/parking-engine-off.jpg" src="videos/parking-engine-off.mp4"></video></div>
+      </div>
+
+      <div class="video-cat">
+        <h3>จอดรถติดเครื่อง</h3>
+        <div class="video-frame"><video controls playsinline preload="metadata" poster="videos/posters/parking-engine-on.jpg" src="videos/parking-engine-on.mp4"></video></div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+</body>
+</html>
